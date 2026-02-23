@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTTE College Elections 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"] {
+  --bg:#0a1628; --bg2:#0f2044; --bg3:#111e38;
+  --surface:rgba(255,255,255,0.06); --border:rgba(255,255,255,0.09); --border2:rgba(255,255,255,0.15);
+  --text:#e8edf5; --text2:#8899aa; --text3:#445566;
+  --gold:#f5c842; --gold2:#e8a800; --teal:#2ec4b6; --accent:#e63946;
+  --card-bg:rgba(255,255,255,0.06);
+}
+[data-theme="light"] {
+  --bg:#f0f4ff; --bg2:#e0e8ff; --bg3:#dce5f8;
+  --surface:rgba(255,255,255,0.85); --border:rgba(0,0,0,0.10); --border2:rgba(0,0,0,0.18);
+  --text:#0a1628; --text2:#4a5a78; --text3:#8899aa;
+  --gold:#c89a00; --gold2:#a07800; --teal:#1a9e92; --accent:#c0222e;
+  --card-bg:rgba(255,255,255,0.92);
+}
+*{margin:0;padding:0;box-sizing:border-box;transition:background-color .3s,border-color .3s,color .3s;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.page{display:none;min-height:100vh;position:relative;z-index:1;}
+.page.active{display:flex;flex-direction:column;}
+
+/* WELCOME */
+#welcome{align-items:center;justify-content:center;background:radial-gradient(ellipse 80% 80% at 50% -10%,#1a3060 0%,var(--bg) 70%);}
+[data-theme="light"] #welcome{background:radial-gradient(ellipse 80% 80% at 50% -10%,#c8d8ff 0%,var(--bg) 70%);}
+.badge{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:6px 18px;border-radius:50px;margin-bottom:32px;display:inline-block;animation:fadeDown .8s ease both;}
+.welcome-content{text-align:center;max-width:700px;padding:40px 24px;animation:fadeUp 1s ease .2s both;}
+.welcome-title{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,88px);font-weight:900;line-height:1;background:linear-gradient(135deg,#fff 0%,var(--gold) 60%,#f5c84299 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;}
+[data-theme="light"] .welcome-title{background:linear-gradient(135deg,#0a1628 0%,var(--gold2) 60%,#a0780088 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.welcome-sub{font-size:18px;color:var(--text2);font-weight:300;margin-bottom:48px;line-height:1.6;}
+.welcome-sub strong{color:var(--text);font-weight:500;}
+.stats-row{display:flex;justify-content:center;gap:48px;margin-bottom:52px;animation:fadeUp 1s ease .5s both;}
+.stat{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold);}
+.stat-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-top:4px;}
+.cta-btn{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#0a1628;font-family:'DM Sans',sans-serif;font-weight:600;font-size:16px;padding:18px 48px;border-radius:60px;border:none;cursor:pointer;transition:all .3s;animation:fadeUp 1s ease .7s both;box-shadow:0 0 40px rgba(245,200,66,.3);}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(245,200,66,.4);filter:brightness(1.1);}
+.cta-arrow{transition:transform .3s;display:inline-block;}
+.cta-btn:hover .cta-arrow{transform:translateX(6px);}
+
+/* LOGIN */
+#login{align-items:center;justify-content:center;position:relative;background:var(--bg);}
+.back-btn{position:absolute;top:24px;left:36px;background:none;border:1px solid var(--border2);color:var(--text2);padding:8px 18px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;transition:all .2s;}
+.back-btn:hover{color:var(--text);border-color:var(--text2);}
+.login-card{background:var(--card-bg);backdrop-filter:blur(20px);border:1px solid var(--border2);border-radius:24px;padding:52px 48px;width:100%;max-width:460px;box-shadow:0 32px 80px rgba(0,0,0,.3);animation:fadeUp .6s ease both;margin:auto;}
+.login-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);margin-bottom:6px;}
+.login-desc{font-size:13px;color:var(--text2);margin-bottom:36px;}
+.field-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:8px;display:block;}
+.field-wrap{position:relative;margin-bottom:20px;}
+.field-input{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:14px 46px 14px 18px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border .3s,box-shadow .3s;}
+.field-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,200,66,.15);}
+.field-input::placeholder{color:var(--text3);}
+.show-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text2);cursor:pointer;font-size:16px;padding:4px;}
+.login-hint{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.2);border-radius:10px;padding:12px 16px;font-size:12px;color:var(--gold);margin-bottom:24px;font-family:'DM Mono',monospace;}
+.login-hint strong{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:4px;}
+.submit-btn{width:100%;background:var(--gold);color:#0a1628;font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;padding:16px;border-radius:12px;border:none;cursor:pointer;transition:all .3s;margin-top:4px;}
+.submit-btn:hover{filter:brightness(1.1);transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,200,66,.3);}
+.error-msg{background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.3);border-radius:10px;padding:12px 16px;font-size:13px;color:#ff6b78;margin-bottom:16px;display:none;text-align:center;}
+.divider{display:flex;align-items:center;gap:16px;margin:20px 0;}
+.divider-line{flex:1;height:1px;background:var(--border);}
+.divider-text{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);}
+
+/* STUDENT DASHBOARD */
+#dashboard{background:var(--bg);flex-direction:column;align-items:stretch;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 40px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100;}
+.topbar-brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--gold);}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.topbar-user{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2);}
+.topbar-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#0a1628;font-size:14px;flex-shrink:0;}
+.user-email{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.theme-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);color:var(--text);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.theme-btn:hover{background:var(--border2);}
+.logout-btn{background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.3);color:#ff6b78;padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.logout-btn:hover{background:rgba(230,57,70,.25);}
+.main-content{padding:36px 40px;max-width:1200px;margin:0 auto;width:100%;}
+.section-header{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;margin-bottom:6px;}
+.section-sub{color:var(--text2);font-size:14px;margin-bottom:28px;}
+
+/* Timer */
+.timer-card{background:linear-gradient(135deg,#1a3060,#0f2044);border:1px solid rgba(245,200,66,.2);border-radius:20px;padding:24px 32px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+[data-theme="light"] .timer-card{background:linear-gradient(135deg,#1a3060,#2a4880);}
+.timer-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.timer-digits{display:flex;gap:10px;align-items:center;}
+.timer-unit{text-align:center;}
+.timer-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:#fff;background:rgba(255,255,255,.08);border-radius:10px;padding:6px 10px;min-width:58px;display:block;text-align:center;}
+.timer-sep{font-size:24px;color:var(--gold);margin-bottom:16px;}
+.timer-unit-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8899aa;margin-top:4px;}
+.turnout-box{text-align:right;}
+.turnout-lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#8899aa;margin-bottom:4px;}
+.turnout-num{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--teal);}
+.turnout-sub{font-size:12px;color:#8899aa;}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;background:var(--surface);border-radius:14px;padding:4px;margin-bottom:28px;width:fit-content;flex-wrap:wrap;}
+.tab-btn{padding:9px 20px;border-radius:10px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--text2);background:none;transition:all .2s;}
+.tab-btn.active{background:var(--gold);color:#0a1628;font-weight:700;}
+
+/* Candidate Cards */
+.candidates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.candidate-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .3s;position:relative;}
+.candidate-card.hoverable:hover{transform:translateY(-4px);border-color:rgba(245,200,66,.4);box-shadow:0 16px 48px rgba(0,0,0,.3);}
+.candidate-card.voted{border-color:var(--teal);box-shadow:0 0 20px rgba(46,196,182,.2);}
+.candidate-card.dimmed{opacity:.5;}
+.card-banner{height:80px;position:relative;cursor:pointer;}
+.cb1{background:linear-gradient(135deg,#1a3060,#2a5298);}.cb2{background:linear-gradient(135deg,#1a2a1a,#2d5a27);}
+.cb3{background:linear-gradient(135deg,#3a1a1a,#8b2635);}.cb4{background:linear-gradient(135deg,#1a1a3a,#2d2d8b);}
+.cb5{background:linear-gradient(135deg,#2a1a3a,#6b2d8b);}.cb6{background:linear-gradient(135deg,#3a2a1a,#8b6b2d);}
+.card-avatar{width:68px;height:68px;border-radius:50%;position:absolute;bottom:-26px;left:22px;border:3px solid var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white;background:rgba(255,255,255,.15);}
+.card-body{padding:36px 20px 20px;}
+.card-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:2px;}
+.card-role-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.card-party{font-size:12px;color:var(--text2);margin-bottom:10px;}
+.card-manifesto{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:14px;}
+.card-actions{display:flex;gap:8px;}
+.vote-btn{flex:1;padding:11px;border-radius:10px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;transition:all .2s;}
+.vb-default{background:var(--surface);color:var(--text);border:1px solid var(--border2);}
+.vb-default:hover{background:var(--gold);color:#0a1628;border-color:var(--gold);}
+.vb-voted{background:rgba(46,196,182,.15);color:var(--teal);border:1px solid rgba(46,196,182,.3);cursor:default;}
+.vb-disabled{background:var(--surface);color:var(--text3);border:1px solid var(--border);cursor:not-allowed;}
+.profile-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;flex-shrink:0;}
+.profile-btn:hover{background:var(--border2);color:var(--text);}
+.voted-badge{position:absolute;top:10px;right:10px;background:var(--teal);color:#0a1628;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;border-radius:50px;}
+
+/* Results */
+.live-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.live-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.last-updated{font-size:11px;color:var(--text2);font-family:'DM Mono',monospace;}
+.total-chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:50px;padding:4px 14px;font-size:12px;color:var(--text2);font-family:'DM Mono',monospace;}
+.result-category-section{margin-bottom:36px;}
+.result-category-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.result-category-label::after{content:'';flex:1;height:1px;background:var(--border);display:block;}
+.result-row{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 20px;margin-bottom:10px;transition:all .4s;position:relative;overflow:hidden;}
+.result-row.leader{border-color:rgba(245,200,66,.35);box-shadow:0 4px 20px rgba(245,200,66,.08);}
+.result-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.result-rank-badge{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;}
+.rank-1{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0a1628;}
+.rank-2{background:linear-gradient(135deg,#7b8fa1,#a0b4c6);color:#0a1628;}
+.rank-3{background:linear-gradient(135deg,#b87333,#d4956a);color:#0a1628;}
+.rank-n{background:var(--border);color:var(--text2);}
+.result-info{flex:1;min-width:0;}
+.result-name{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.result-party{font-size:11px;color:var(--text2);margin-top:1px;}
+.result-right{text-align:right;flex-shrink:0;}
+.result-pct{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.result-votes-count{font-size:11px;color:var(--text2);font-family:'DM Mono',monospace;}
+.result-bar-bg{height:6px;background:var(--border);border-radius:10px;overflow:hidden;}
+.result-bar-fill{height:100%;border-radius:10px;transition:width .9s cubic-bezier(.4,0,.2,1);}
+.bar-gold{background:linear-gradient(90deg,var(--gold2),var(--gold));}
+.bar-silver{background:linear-gradient(90deg,#7b8fa1,#a0b4c6);}
+.bar-bronze{background:linear-gradient(90deg,#b87333,#d4956a);}
+.bar-other{background:linear-gradient(90deg,#445566,#6688aa);}
+
+/* Analytics */
+.analytics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:24px;}
+.analytics-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+.analytics-card-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:18px;}
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.donut-legend{flex:1;}
+.legend-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text2);}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.legend-val{margin-left:auto;font-family:'DM Mono',monospace;font-size:11px;color:var(--text);}
+.bar-chart{display:flex;align-items:flex-end;gap:10px;height:120px;padding-top:10px;}
+.bc-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;}
+.bc-bar{width:100%;border-radius:6px 6px 0 0;transition:height 1s ease;min-height:4px;}
+.bc-label{font-size:10px;color:var(--text2);text-align:center;}
+.bc-val{font-size:11px;color:var(--text);font-family:'DM Mono',monospace;}
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.stat-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.stat-card-num{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold);}
+.stat-card-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-top:2px;}
+
+/* Receipt */
+.receipt-tab{max-width:600px;}
+.receipt-empty{text-align:center;padding:60px 20px;color:var(--text2);}
+.receipt-empty-icon{font-size:64px;margin-bottom:16px;opacity:.5;}
+.receipt-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.receipt-header{background:linear-gradient(135deg,#1a3060,#0f2044);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;}
+[data-theme="light"] .receipt-header{background:linear-gradient(135deg,#1a3060,#2a4880);}
+.receipt-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#f5c842;}
+.receipt-badge-wrap{text-align:right;}
+.receipt-badge{background:rgba(46,196,182,.2);border:1px solid rgba(46,196,182,.4);color:#2ec4b6;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:50px;}
+.receipt-id{font-family:'DM Mono',monospace;font-size:11px;color:#8899aa;margin-top:6px;}
+.receipt-body{padding:28px 32px;}
+.receipt-section-title{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text2);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.receipt-votes{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.receipt-vote-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border-radius:10px;border:1px solid var(--border);}
+.rvr-role{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:2px;}
+.rvr-name{font-weight:600;font-size:14px;}
+.rvr-tick{color:var(--teal);font-size:18px;}
+.receipt-footer{background:var(--bg);border-top:1px solid var(--border);padding:18px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.receipt-meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--text2);}
+.print-btn{background:var(--gold);color:#0a1628;border:none;padding:10px 22px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.print-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+.not-voted-chip{background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.2);color:#ff6b78;font-size:10px;padding:2px 8px;border-radius:50px;}
+
+/* Profile Modal */
+.profile-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:2000;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.profile-modal-overlay.show{display:flex;}
+.profile-modal{background:var(--bg2);border:1px solid var(--border2);border-radius:24px;width:90%;max-width:520px;overflow:hidden;animation:scaleIn .3s ease both;max-height:90vh;overflow-y:auto;}
+.pm-banner{height:100px;position:relative;display:flex;align-items:flex-end;padding:0 28px;}
+.pm-avatar{width:80px;height:80px;border-radius:50%;border:4px solid var(--bg2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:white;background:rgba(255,255,255,.2);margin-bottom:-20px;}
+.pm-body{padding:32px 28px 24px;}
+.pm-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:2px;}
+.pm-role{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.pm-party{font-size:13px;color:var(--text2);margin-bottom:18px;}
+.pm-section{margin-bottom:18px;}
+.pm-section-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:8px;}
+.pm-promises{display:flex;flex-direction:column;gap:7px;}
+.pm-promise{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text2);line-height:1.5;}
+.pm-promise::before{content:'→';color:var(--teal);flex-shrink:0;font-weight:700;}
+.pm-stats-row{display:flex;gap:16px;flex-wrap:wrap;}
+.pm-stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 16px;text-align:center;flex:1;min-width:80px;}
+.pm-stat-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);}
+.pm-stat-lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-top:2px;}
+.pm-close{position:absolute;top:12px;right:16px;background:rgba(0,0,0,.3);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.pm-vote-btn{width:100%;background:var(--gold);color:#0a1628;border:none;padding:14px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:6px;}
+.pm-vote-btn:hover{filter:brightness(1.1);transform:translateY(-2px);}
+.pm-voted-state{width:100%;background:rgba(46,196,182,.15);color:var(--teal);border:1px solid rgba(46,196,182,.3);padding:14px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:default;margin-top:6px;}
+
+/* Confirm Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:3000;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.show{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:24px;padding:44px 36px;max-width:400px;width:90%;text-align:center;animation:scaleIn .3s ease both;}
+.modal-icon{font-size:48px;margin-bottom:14px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:8px;}
+.modal-text{color:var(--text2);font-size:14px;line-height:1.6;margin-bottom:28px;}
+.modal-text strong{color:var(--gold);}
+.modal-btns{display:flex;gap:10px;justify-content:center;}
+.modal-cancel{padding:11px 26px;border-radius:10px;border:1px solid var(--border2);background:none;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;transition:all .2s;}
+.modal-cancel:hover{border-color:var(--text2);color:var(--text);}
+.modal-confirm{padding:11px 26px;border-radius:10px;border:none;background:var(--gold);color:#0a1628;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;}
+.modal-confirm:hover{filter:brightness(1.1);transform:translateY(-1px);}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--bg2);border:1px solid rgba(46,196,182,.35);border-radius:14px;padding:14px 22px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(0,0,0,.4);z-index:4000;transform:translateX(220px);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);pointer-events:none;}
+.toast.show{transform:translateX(0);opacity:1;}
+.toast-icon{font-size:18px;}
+.toast-text{font-size:13px;font-weight:500;}
+
+/* Rules */
+.rules-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;max-width:640px;}
+.rules-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:22px;}
+.rule-item{display:flex;gap:12px;margin-bottom:16px;font-size:13px;color:var(--text2);line-height:1.6;}
+.ri{font-size:16px;flex-shrink:0;}
+.rule-item strong{color:var(--text);}
+.rule-item em{color:var(--accent);font-style:normal;}
+
+/* ═══════════════════════════════════
+   ADMIN DASHBOARD
+═══════════════════════════════════ */
+#admin{background:var(--bg);flex-direction:column;align-items:stretch;}
+
+.admin-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 36px;height:64px;
+  background:linear-gradient(90deg,#0a1628,#0d1f40);
+  border-bottom:1px solid rgba(245,200,66,.2);
+  position:sticky;top:0;z-index:200;
+}
+.admin-brand{display:flex;align-items:center;gap:12px;}
+.admin-brand-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);}
+.admin-badge{background:rgba(230,57,70,.2);border:1px solid rgba(230,57,70,.4);color:#ff6b78;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:50px;}
+.admin-topbar-right{display:flex;align-items:center;gap:12px;}
+.admin-user-info{font-size:12px;color:var(--text2);font-family:'DM Mono',monospace;}
+.admin-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e63946,#c0222e);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px;}
+
+/* Admin layout */
+.admin-body{display:flex;min-height:calc(100vh - 64px);}
+.admin-sidebar{
+  width:220px;flex-shrink:0;
+  background:linear-gradient(180deg,#0d1f40 0%,#0a1628 100%);
+  border-right:1px solid var(--border);
+  padding:24px 0;
+  position:sticky;top:64px;height:calc(100vh - 64px);
+  overflow-y:auto;
+}
+.sidebar-section-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);padding:0 20px;margin-bottom:8px;margin-top:20px;}
+.sidebar-section-label:first-child{margin-top:0;}
+.sidebar-btn{
+  display:flex;align-items:center;gap:10px;width:100%;padding:10px 20px;
+  background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;
+  font-size:13px;cursor:pointer;transition:all .2s;text-align:left;
+  border-left:3px solid transparent;
+}
+.sidebar-btn:hover{color:var(--text);background:rgba(255,255,255,.04);}
+.sidebar-btn.active{color:var(--gold);background:rgba(245,200,66,.06);border-left-color:var(--gold);}
+.sidebar-btn-icon{font-size:15px;flex-shrink:0;}
+
+.admin-main{flex:1;padding:32px 36px;overflow-x:hidden;}
+.admin-page-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:4px;}
+.admin-page-sub{color:var(--text2);font-size:13px;margin-bottom:28px;}
+
+/* Admin KPI cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+.kpi-card{
+  background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:20px;
+  position:relative;overflow:hidden;
+}
+.kpi-card::before{content:'';position:absolute;top:-40px;right:-40px;width:100px;height:100px;border-radius:50%;opacity:.07;}
+.kpi-card.kpi-gold::before{background:var(--gold);}
+.kpi-card.kpi-teal::before{background:var(--teal);}
+.kpi-card.kpi-red::before{background:var(--accent);}
+.kpi-card.kpi-blue::before{background:#4488ff;}
+.kpi-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;}
+.kpi-value{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;margin-bottom:4px;}
+.kpi-card.kpi-gold .kpi-value{color:var(--gold);}
+.kpi-card.kpi-teal .kpi-value{color:var(--teal);}
+.kpi-card.kpi-red .kpi-value{color:#ff6b78;}
+.kpi-card.kpi-blue .kpi-value{color:#6aadff;}
+.kpi-sub{font-size:11px;color:var(--text2);}
+.kpi-icon{position:absolute;bottom:14px;right:16px;font-size:28px;opacity:.3;}
+
+/* Live results admin */
+.live-dot{display:flex;align-items:center;gap:6px;background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.3);padding:4px 12px;border-radius:50px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);}
+.live-dot::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;animation:pulseDot 1.4s ease infinite;}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.5);}}
+
+/* Activity feed */
+.activity-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px;}
+.activity-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.activity-title{font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text);}
+.activity-feed{display:flex;flex-direction:column;gap:6px;max-height:200px;overflow:hidden;}
+.activity-item{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text2);padding:6px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--border);animation:slideInFeed .4s ease both;}
+@keyframes slideInFeed{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;animation:pulseDot 2s ease infinite;}
+.activity-time{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-left:auto;}
+
+/* Admin sections */
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+
+/* Voter log table */
+.admin-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:24px;}
+.admin-table-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);}
+.admin-table-title{font-size:13px;font-weight:600;}
+.admin-search{background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:7px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:12px;outline:none;width:200px;}
+.admin-search:focus{border-color:var(--gold);}
+table{width:100%;border-collapse:collapse;}
+th{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);padding:10px 16px;text-align:left;background:var(--bg);border-bottom:1px solid var(--border);}
+td{padding:10px 16px;font-size:12px;color:var(--text2);border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);color:var(--text);}
+.status-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:1px;padding:2px 10px;border-radius:50px;}
+.status-voted{background:rgba(46,196,182,.12);border:1px solid rgba(46,196,182,.25);color:var(--teal);}
+.status-partial{background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.25);color:var(--gold);}
+.status-not{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text3);}
+
+/* Election control panel */
+.control-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px;}
+.control-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:22px;}
+.control-card-title{font-size:12px;font-weight:600;margin-bottom:4px;}
+.control-card-desc{font-size:11px;color:var(--text2);margin-bottom:16px;line-height:1.5;}
+.control-btn{padding:9px 20px;border-radius:10px;border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;width:100%;}
+.cb-green{background:rgba(46,196,182,.15);color:var(--teal);border:1px solid rgba(46,196,182,.3);}
+.cb-green:hover{background:rgba(46,196,182,.25);}
+.cb-red{background:rgba(230,57,70,.15);color:#ff6b78;border:1px solid rgba(230,57,70,.3);}
+.cb-red:hover{background:rgba(230,57,70,.25);}
+.cb-gold{background:rgba(245,200,66,.15);color:var(--gold);border:1px solid rgba(245,200,66,.3);}
+.cb-gold:hover{background:rgba(245,200,66,.25);}
+.cb-blue{background:rgba(100,160,255,.15);color:#6aadff;border:1px solid rgba(100,160,255,.3);}
+.cb-blue:hover{background:rgba(100,160,255,.25);}
+.toggle-switch{display:flex;align-items:center;justify-content:space-between;padding:10px 0;}
+.toggle-label{font-size:13px;color:var(--text);}
+.toggle{position:relative;width:44px;height:24px;cursor:pointer;}
+.toggle input{opacity:0;width:0;height:0;}
+.toggle-slider{position:absolute;inset:0;background:var(--border2);border-radius:50px;transition:.3s;}
+.toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s;}
+.toggle input:checked+.toggle-slider{background:var(--teal);}
+.toggle input:checked+.toggle-slider::before{transform:translateX(20px);}
+.status-indicator{display:flex;align-items:center;gap:8px;font-size:12px;}
+.si-dot{width:10px;height:10px;border-radius:50%;}
+.si-green{background:var(--teal);box-shadow:0 0 8px rgba(46,196,182,.5);}
+.si-red{background:var(--accent);box-shadow:0 0 8px rgba(230,57,70,.5);}
+.si-yellow{background:var(--gold);box-shadow:0 0 8px rgba(245,200,66,.5);animation:pulseDot 1.5s ease infinite;}
+
+/* Announcement */
+.announce-form{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:24px;max-width:600px;}
+.announce-title{font-size:14px;font-weight:600;margin-bottom:4px;}
+.announce-sub{font-size:12px;color:var(--text2);margin-bottom:16px;}
+.announce-textarea{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;resize:vertical;min-height:100px;outline:none;transition:border .2s;}
+.announce-textarea:focus{border-color:var(--gold);}
+.announce-actions{display:flex;gap:10px;margin-top:12px;}
+.ann-type-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.ann-type-btn{padding:5px 14px;border-radius:50px;border:1px solid var(--border2);background:none;color:var(--text2);font-size:11px;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.ann-type-btn.active{background:var(--gold);color:#0a1628;border-color:var(--gold);font-weight:700;}
+.ann-log{margin-top:20px;}
+.ann-log-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:10px;}
+.ann-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:12px;}
+.ann-item-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.ann-item-type{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;border-radius:50px;}
+.ann-info{color:rgba(100,160,255,.8);background:rgba(100,160,255,.1);border:1px solid rgba(100,160,255,.2);}
+.ann-warning{color:var(--gold);background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);}
+.ann-alert{color:#ff6b78;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.2);}
+.ann-item-time{font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);}
+.ann-item-text{color:var(--text2);}
+
+/* Candidate edit */
+.cand-edit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;}
+.cand-edit-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.cand-edit-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--border);}
+.cand-edit-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:white;flex-shrink:0;}
+.cand-edit-name{font-weight:600;font-size:13px;}
+.cand-edit-role{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);}
+.cand-edit-body{padding:14px 16px;}
+.cand-edit-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.cand-edit-row:last-child{border-bottom:none;}
+.cand-edit-lbl{color:var(--text2);}
+.cand-edit-val{color:var(--text);font-family:'DM Mono',monospace;}
+.cand-status-toggle{display:flex;align-items:center;gap:8px;font-size:11px;}
+.disqualify-btn{padding:4px 10px;border-radius:6px;border:1px solid rgba(230,57,70,.3);background:rgba(230,57,70,.1);color:#ff6b78;font-size:10px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.disqualify-btn:hover{background:rgba(230,57,70,.2);}
+.disqualify-btn.disq{background:rgba(46,196,182,.1);border-color:rgba(46,196,182,.3);color:var(--teal);}
+
+/* Export */
+.export-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.export-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:22px;text-align:center;}
+.export-icon{font-size:36px;margin-bottom:12px;}
+.export-name{font-weight:600;font-size:14px;margin-bottom:4px;}
+.export-desc{font-size:11px;color:var(--text2);margin-bottom:16px;line-height:1.5;}
+.export-btn{padding:9px 22px;border-radius:10px;border:none;background:var(--gold);color:#0a1628;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.export-btn:hover{filter:brightness(1.1);transform:translateY(-1px);}
+
+/* Charts inside admin */
+.admin-charts-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+.admin-chart-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.admin-chart-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:16px;}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.88);}to{opacity:1;transform:scale(1);}}
+@keyframes flashRow{0%{background:rgba(46,196,182,.2);}100%{background:var(--surface);}}
+
+@media(max-width:900px){
+  .admin-sidebar{display:none;}
+  .admin-charts-row{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .main-content{padding:20px;}
+  .topbar{padding:12px 16px;}
+  .topbar-brand{font-size:16px;}
+  .user-email,.logout-btn{display:none;}
+  .timer-card{flex-direction:column;}
+  .login-card{padding:32px 20px;margin:60px 14px 14px;}
+  .tabs{width:100%;}
+  .tab-btn{flex:1;padding:9px 4px;font-size:11px;}
+  .back-btn{top:14px;left:14px;}
+  .analytics-grid,.stat-cards{grid-template-columns:1fr;}
+  .pm-stats-row{flex-direction:column;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .admin-topbar{padding:0 16px;}
+  .admin-main{padding:20px 16px;}
+}
+@media print{
+  body *{visibility:hidden;}
+  .receipt-card,.receipt-card *{visibility:visible;}
+  .receipt-card{position:fixed;inset:0;border:none;border-radius:0;}
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<!-- WELCOME -->
+<div id="welcome" class="page active">
+  <div class="welcome-content">
+    <div class="badge">🎓 CTTE College — Student Elections 2026</div>
+    <h1 class="welcome-title">Your Vote.<br>Your Future.</h1>
+    <p class="welcome-sub">Exercise your democratic right. The <strong>2026 Student Council Elections</strong> are live.<br>Every vote shapes the future of our campus community.</p>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">2,400+</div><div class="stat-lbl">Eligible Voters</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Candidates</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Positions</div></div>
+    </div>
+    <button class="cta-btn" onclick="showPage('login')">Cast Your Vote <span class="cta-arrow">→</span></button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page">
+  <button class="back-btn" onclick="showPage('welcome')">← Back</button>
+  <div class="login-card">
+    <div class="login-logo">🗳️ E-Vote CTTE</div>
+    <div class="login-desc">Secure Student Authentication Portal</div>
+    <div class="login-hint"><strong>Email Format</strong>rollno@ctte.web.in &nbsp;·&nbsp; e.g. 23bca23@ctte.web.in</div>
+    <div class="error-msg" id="errorMsg">⚠️ Invalid credentials. Use your college email and password of at least 4 characters.</div>
+    <label class="field-label">College Email ID</label>
+    <div class="field-wrap">
+      <input type="text" class="field-input" id="emailInput" placeholder="23bca23@ctte.web.in" autocomplete="username" onkeydown="if(event.key==='Enter')document.getElementById('passInput').focus()">
+    </div>
+    <label class="field-label">Password</label>
+    <div class="field-wrap">
+      <input type="password" class="field-input" id="passInput" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="show-toggle" type="button" id="eyeBtn" onclick="togglePass()">👁</button>
+    </div>
+    <div class="divider"><div class="divider-line"></div><div class="divider-text">Secure Login</div><div class="divider-line"></div></div>
+    <button class="submit-btn" onclick="doLogin()">Authenticate →</button>
+    <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--text2);">🔒 256-bit encrypted &nbsp;·&nbsp; Votes are anonymous</div>
+  </div>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div id="dashboard" class="page">
+  <div class="topbar">
+    <div class="topbar-brand">🎓 CTTE 2026</div>
+    <div class="topbar-right">
+      <div class="topbar-user">
+        <div class="topbar-avatar" id="avatarInit">S</div>
+        <span class="user-email" id="userEmail"></span>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="section-header">Student Council Elections</div>
+    <div class="section-sub">Vote for your campus representatives. One vote per position.</div>
+    <div class="timer-card">
+      <div>
+        <div class="timer-label">⏱ Election closes in</div>
+        <div class="timer-digits">
+          <div class="timer-unit"><span class="timer-num" id="t-hr">18</span><div class="timer-unit-lbl">Hours</div></div>
+          <span class="timer-sep">:</span>
+          <div class="timer-unit"><span class="timer-num" id="t-min">42</span><div class="timer-unit-lbl">Minutes</div></div>
+          <span class="timer-sep">:</span>
+          <div class="timer-unit"><span class="timer-num" id="t-sec">17</span><div class="timer-unit-lbl">Seconds</div></div>
+        </div>
+      </div>
+      <div class="turnout-box">
+        <div class="turnout-lbl">Voter Turnout</div>
+        <div class="turnout-num" id="turnoutPct">68%</div>
+        <div class="turnout-sub" id="turnoutSub">1,632 / 2,400 voted</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('vote',this)">🗳️ Vote</button>
+      <button class="tab-btn" onclick="switchTab('analytics',this)">📈 Analytics</button>
+      <button class="tab-btn" onclick="switchTab('receipt',this)">🧾 My Receipt</button>
+      <button class="tab-btn" onclick="switchTab('rules',this)">📋 Rules</button>
+    </div>
+    <div id="tab-vote"><div id="candidates-container"></div></div>
+    <div id="tab-analytics" style="display:none;">
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:8px;">Voter Analytics</div>
+      <div style="color:var(--text2);font-size:14px;margin-bottom:24px;">Breakdown of voting patterns and participation.</div>
+      <div class="stat-cards" style="margin-bottom:20px;">
+        <div class="stat-card"><div class="stat-card-num" id="an-total">0</div><div class="stat-card-lbl">Total Votes Cast</div></div>
+        <div class="stat-card"><div class="stat-card-num" id="an-turnout">0%</div><div class="stat-card-lbl">Participation Rate</div></div>
+        <div class="stat-card"><div class="stat-card-num" id="an-lead">—</div><div class="stat-card-lbl">Overall Leader</div></div>
+      </div>
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-card-title">🏫 Votes by Department</div>
+          <div class="donut-wrap">
+            <svg width="100" height="100" viewBox="0 0 100 100" id="donutSvg"><circle cx="50" cy="50" r="36" fill="none" stroke="var(--border)" stroke-width="14"/></svg>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-card-title">⏰ Votes by Hour (Today)</div>
+          <div class="bar-chart" id="hourlyChart"></div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-card-title">🏆 Top Candidates</div>
+          <div id="topCandList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-receipt" style="display:none;">
+      <div class="receipt-tab">
+        <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:8px;">My Vote Receipt</div>
+        <div style="color:var(--text2);font-size:14px;margin-bottom:24px;">Your personal voting confirmation with a unique verification ID.</div>
+        <div id="receiptContent"></div>
+      </div>
+    </div>
+    <div id="tab-rules" style="display:none;">
+      <div class="rules-card">
+        <div class="rules-title">Election Guidelines</div>
+        <div class="rule-item"><span class="ri">📌</span><div>Each student can vote <strong>once per position</strong>. Votes cannot be changed after submission.</div></div>
+        <div class="rule-item"><span class="ri">🔐</span><div>Your identity is <strong>verified via college email</strong>. Votes are anonymous.</div></div>
+        <div class="rule-item"><span class="ri">⏰</span><div>Voting is open for <strong>24 hours</strong>. Results are published after polls close.</div></div>
+        <div class="rule-item"><span class="ri">⚖️</span><div>Impersonation or multiple votes results in <em>immediate disqualification</em>.</div></div>
+        <div class="rule-item"><span class="ri">📊</span><div>Results do not reveal individual choices.</div></div>
+        <div class="rule-item"><span class="ri">🏫</span><div>Monitored by the <strong style="color:var(--gold)">CTTE Student Affairs Committee</strong>.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin" class="page">
+  <div class="admin-topbar">
+    <div class="admin-brand">
+      <div class="admin-avatar">A</div>
+      <div class="admin-brand-text">CTTE Admin</div>
+      <div class="admin-badge">🛡 ADMIN</div>
+    </div>
+    <div class="admin-topbar-right">
+      <div class="status-indicator">
+        <div class="si-dot si-green"></div>
+        <span style="font-size:11px;color:var(--text2);">Election Live</span>
+      </div>
+      <div class="admin-user-info">CTTE@2026.web.in</div>
+      <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <div class="sidebar-section-label">Overview</div>
+      <button class="sidebar-btn active" onclick="switchAdminSection('overview',this)"><span class="sidebar-btn-icon">📊</span> Dashboard</button>
+      <button class="sidebar-btn" onclick="switchAdminSection('live',this)"><span class="sidebar-btn-icon">📡</span> Live Results</button>
+
+      <div class="sidebar-section-label">Management</div>
+      <button class="sidebar-btn" onclick="switchAdminSection('voters',this)"><span class="sidebar-btn-icon">👥</span> Voter Log</button>
+      <button class="sidebar-btn" onclick="switchAdminSection('candidates',this)"><span class="sidebar-btn-icon">🧑‍💼</span> Candidates</button>
+      <button class="sidebar-btn" onclick="switchAdminSection('announce',this)"><span class="sidebar-btn-icon">📢</span> Announcements</button>
+
+      <div class="sidebar-section-label">Controls</div>
+      <button class="sidebar-btn" onclick="switchAdminSection('controls',this)"><span class="sidebar-btn-icon">⚙️</span> Election Controls</button>
+      <button class="sidebar-btn" onclick="switchAdminSection('export',this)"><span class="sidebar-btn-icon">📤</span> Export Data</button>
+    </div>
+
+    <!-- Main -->
+    <div class="admin-main">
+
+      <!-- OVERVIEW -->
+      <div id="asec-overview" class="admin-section active">
+        <div class="admin-page-title">Admin Dashboard</div>
+        <div class="admin-page-sub">Real-time election overview — <span id="admin-clock" style="font-family:'DM Mono',monospace;color:var(--gold);"></span></div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="admin-charts-row">
+          <div class="admin-chart-card">
+            <div class="admin-chart-title">📊 Position-wise Vote Share</div>
+            <div id="adminPositionChart" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+          <div class="admin-chart-card">
+            <div class="admin-chart-title">⏰ Hourly Participation</div>
+            <div class="bar-chart" id="adminHourlyChart"></div>
+          </div>
+        </div>
+        <div class="activity-panel">
+          <div class="activity-header">
+            <div class="activity-title">🔔 Real-time Activity Feed</div>
+            <div class="live-dot">LIVE</div>
+          </div>
+          <div class="activity-feed" id="adminActivityFeed"></div>
+        </div>
+      </div>
+
+      <!-- LIVE RESULTS -->
+      <div id="asec-live" class="admin-section">
+        <div class="admin-page-title">Live Results</div>
+        <div class="admin-page-sub" style="display:flex;align-items:center;gap:12px;">
+          <span>Real-time vote counts across all positions.</span>
+          <div class="live-dot">LIVE</div>
+          <span class="total-chip">🗳️ <span id="adminTotalCast">0</span> cast</span>
+        </div>
+        <div id="admin-results-container" style="margin-top:20px;"></div>
+      </div>
+
+      <!-- VOTER LOG -->
+      <div id="asec-voters" class="admin-section">
+        <div class="admin-page-title">Voter Log</div>
+        <div class="admin-page-sub">All registered voter sessions and their voting status.</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-header">
+            <div class="admin-table-title">📋 Voter Records</div>
+            <input class="admin-search" placeholder="🔍 Search email..." id="voterSearch" oninput="filterVoterLog()">
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="voterTable">
+              <thead><tr><th>#</th><th>Email</th><th>Login Time</th><th>Votes Cast</th><th>Status</th><th>Receipt ID</th></tr></thead>
+              <tbody id="voterTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CANDIDATES -->
+      <div id="asec-candidates" class="admin-section">
+        <div class="admin-page-title">Candidate Management</div>
+        <div class="admin-page-sub">View vote tallies and manage candidate status.</div>
+        <div class="cand-edit-grid" id="candEditGrid"></div>
+      </div>
+
+      <!-- ANNOUNCEMENTS -->
+      <div id="asec-announce" class="admin-section">
+        <div class="admin-page-title">Announcements</div>
+        <div class="admin-page-sub">Broadcast messages to all active voters.</div>
+        <div class="announce-form">
+          <div class="announce-title">📢 New Announcement</div>
+          <div class="announce-sub">Messages appear on the student portal as a banner alert.</div>
+          <div class="ann-type-row">
+            <button class="ann-type-btn active" onclick="setAnnType('info',this)">ℹ️ Info</button>
+            <button class="ann-type-btn" onclick="setAnnType('warning',this)">⚠️ Warning</button>
+            <button class="ann-type-btn" onclick="setAnnType('alert',this)">🚨 Alert</button>
+          </div>
+          <textarea class="announce-textarea" id="annText" placeholder="Type your announcement here..."></textarea>
+          <div class="announce-actions">
+            <button class="control-btn cb-gold" style="width:auto;padding:9px 24px;" onclick="sendAnnouncement()">📢 Broadcast</button>
+            <button class="control-btn" style="width:auto;padding:9px 24px;background:var(--surface);color:var(--text2);border:1px solid var(--border);" onclick="document.getElementById('annText').value=''">Clear</button>
+          </div>
+          <div class="ann-log">
+            <div class="ann-log-title">📜 Sent Announcements</div>
+            <div id="annLog"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTROLS -->
+      <div id="asec-controls" class="admin-section">
+        <div class="admin-page-title">Election Controls</div>
+        <div class="admin-page-sub">Manage the election lifecycle and system settings.</div>
+        <div class="control-grid">
+          <div class="control-card">
+            <div class="control-card-title">🟢 Election Status</div>
+            <div class="control-card-desc">Toggle voting open or closed. Changes take effect immediately for all users.</div>
+            <div class="toggle-switch">
+              <span class="toggle-label" id="electionStatusLabel">Voting: <strong style="color:var(--teal)">Open</strong></span>
+              <label class="toggle"><input type="checkbox" checked id="electionToggle" onchange="toggleElection()"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="control-card">
+            <div class="control-card-title">🔒 Lock Results</div>
+            <div class="control-card-desc">Prevent result tab from showing until you manually unlock after polls close.</div>
+            <div class="toggle-switch">
+              <span class="toggle-label" id="resultsLockLabel">Results: <strong style="color:var(--teal)">Visible</strong></span>
+              <label class="toggle"><input type="checkbox" id="resultsLockToggle" onchange="toggleResultsLock()"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+          <div class="control-card">
+            <div class="control-card-title">🔄 Reset Demo Data</div>
+            <div class="control-card-desc">Resets all vote counts to initial seed values. Use only for testing purposes.</div>
+            <button class="control-btn cb-red" onclick="resetVotes()">🔄 Reset All Votes</button>
+          </div>
+          <div class="control-card">
+            <div class="control-card-title">📣 Emergency Pause</div>
+            <div class="control-card-desc">Pause the election temporarily during technical issues. Resumes with one click.</div>
+            <button class="control-btn cb-gold" id="pauseBtn" onclick="togglePause()">⏸ Pause Election</button>
+          </div>
+          <div class="control-card">
+            <div class="control-card-title">🧹 Clear Voter Sessions</div>
+            <div class="control-card-desc">Wipe all logged-in session records from the voter log (demo data only).</div>
+            <button class="control-btn cb-blue" onclick="clearSessions()">🧹 Clear Sessions</button>
+          </div>
+          <div class="control-card">
+            <div class="control-card-title">🏁 Declare Winner</div>
+            <div class="control-card-desc">Officially declare winners for all positions and freeze the results.</div>
+            <button class="control-btn cb-green" onclick="declareWinners()">🏁 Declare Winners</button>
+          </div>
+        </div>
+        <div class="admin-chart-card" style="max-width:500px;margin-top:8px;">
+          <div class="admin-chart-title">🟢 System Status</div>
+          <div style="display:flex;flex-direction:column;gap:10px;" id="sysStatus">
+            <div class="status-indicator"><div class="si-dot si-green"></div><span style="font-size:12px;color:var(--text2);">Database connection: Online</span></div>
+            <div class="status-indicator"><div class="si-dot si-green"></div><span style="font-size:12px;color:var(--text2);">Authentication service: Active</span></div>
+            <div class="status-indicator"><div class="si-dot si-yellow"></div><span style="font-size:12px;color:var(--text2);">Email gateway: Processing</span></div>
+            <div class="status-indicator"><div class="si-dot si-green"></div><span style="font-size:12px;color:var(--text2);">Vote encryption: Secured</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPORT -->
+      <div id="asec-export" class="admin-section">
+        <div class="admin-page-title">Export Data</div>
+        <div class="admin-page-sub">Download election data in various formats for records and auditing.</div>
+        <div class="export-grid">
+          <div class="export-card">
+            <div class="export-icon">📊</div>
+            <div class="export-name">Full Results CSV</div>
+            <div class="export-desc">Complete vote tallies per candidate with percentages and rankings.</div>
+            <button class="export-btn" onclick="exportCSV()">Download CSV</button>
+          </div>
+          <div class="export-card">
+            <div class="export-icon">📋</div>
+            <div class="export-name">Voter Log CSV</div>
+            <div class="export-desc">All voter sessions, login times, and participation status.</div>
+            <button class="export-btn" onclick="exportVoterLog()">Download CSV</button>
+          </div>
+          <div class="export-card">
+            <div class="export-icon">🖨️</div>
+            <div class="export-name">Official Report</div>
+            <div class="export-desc">Printable PDF-style results summary with all positions and winners.</div>
+            <button class="export-btn" onclick="exportReport()">Print Report</button>
+          </div>
+          <div class="export-card">
+            <div class="export-icon">🔍</div>
+            <div class="export-name">Audit Log</div>
+            <div class="export-desc">Timestamped record of all admin actions performed during the election.</div>
+            <button class="export-btn" onclick="exportAudit()">Download Log</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-main -->
+  </div><!-- /admin-body -->
+</div>
+
+<!-- Candidate Profile Modal -->
+<div class="profile-modal-overlay" id="profileModal">
+  <div class="profile-modal" id="profileModalInner"></div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <div class="modal-icon">🗳️</div>
+    <div class="modal-title">Confirm Your Vote</div>
+    <div class="modal-text">Vote for <strong id="modal-name"></strong>?<br>This <strong style="color:var(--accent)">cannot be undone</strong>.</div>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+      <button class="modal-confirm" onclick="confirmVote()">Confirm Vote</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generic Admin Modal -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal">
+    <div class="modal-icon" id="adminModalIcon">✅</div>
+    <div class="modal-title" id="adminModalTitle"></div>
+    <div class="modal-text" id="adminModalText"></div>
+    <div class="modal-btns"><button class="modal-confirm" onclick="document.getElementById('adminModal').classList.remove('show')">OK</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-icon">✅</span><span class="toast-text" id="toast-text">Done!</span></div>
+
+<script>
+/* ══ PARTICLES ══ */
+(function(){
+  const cv=document.getElementById('particles'),cx=cv.getContext('2d'),pts=[];
+  function resize(){cv.width=innerWidth;cv.height=innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(let i=0;i<50;i++) pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.3,dx:(Math.random()-.5)*.25,dy:(Math.random()-.5)*.25,a:Math.random()*.3+.06});
+  function draw(){
+    cx.clearRect(0,0,cv.width,cv.height);
+    pts.forEach(p=>{cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(245,200,66,${p.a})`;cx.fill();p.x+=p.dx;p.y+=p.dy;if(p.x<0||p.x>cv.width)p.dx*=-1;if(p.y<0||p.y>cv.height)p.dy*=-1;});
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ══ DATA ══ */
+const ADMIN_EMAIL='CTTE@2026.web.in', ADMIN_PASS='CTTE2026';
+const candidates=[
+  {id:1,name:'Arjun Ramesh', role:'President',     party:'Progress Alliance',cb:'cb1',init:'A',manifesto:'Better campus facilities, transparent governance, and student welfare first.',promises:['New 24/7 study library wing','Transparent budget portal online','Monthly town-hall meetings'],dept:'BCA',year:'3rd',cgpa:'8.7',events:'12'},
+  {id:2,name:'Priya Nair',   role:'President',     party:'Unity Front',      cb:'cb2',init:'P',manifesto:'Inclusive campus culture, improved sports amenities, and academic support systems.',promises:["Women's sports complex upgrade",'Mental health counselling cell','Free skill workshops'],dept:'MBA',year:'2nd',cgpa:'9.1',events:'18'},
+  {id:3,name:'Karan Singh',  role:'Vice President',party:'Progress Alliance',cb:'cb3',init:'K',manifesto:'Bridge communication between students and administration effectively.',promises:['Weekly grievance redressal portal','Faculty feedback system','Inter-dept hackathon'],dept:'CSE',year:'3rd',cgpa:'8.4',events:'9'},
+  {id:4,name:'Divya Menon',  role:'Vice President',party:'Change Now',       cb:'cb4',init:'D',manifesto:'Digital transformation of all student services and grievance portals.',promises:['Mobile app for all services','Paperless fee payment system','Smart ID card rollout'],dept:'IT',year:'3rd',cgpa:'9.0',events:'14'},
+  {id:5,name:'Rohit Kumar',  role:'Secretary',     party:'Unity Front',      cb:'cb5',init:'R',manifesto:'Transparent record-keeping, timely events, and great cultural fests.',promises:['Annual tech & cultural fest','Live event streaming','Open event suggestions portal'],dept:'ECE',year:'2nd',cgpa:'8.2',events:'22'},
+  {id:6,name:'Sneha Patel',  role:'Secretary',     party:'Change Now',       cb:'cb6',init:'S',manifesto:'Green campus initiative and environment-first policy for CTTE.',promises:['Zero-waste campus drive','Solar panels in hostel','Cycle-sharing program'],dept:'BCA',year:'3rd',cgpa:'8.9',events:'11'},
+  {id:7,name:'Vikram Reddy', role:'Treasurer',     party:'Progress Alliance',cb:'cb1',init:'V',manifesto:'Accountable budgeting, scholarship drives, and student fund transparency.',promises:['Public budget dashboard','Scholarship discovery portal','Emergency student fund'],dept:'COM',year:'3rd',cgpa:'8.6',events:'7'},
+  {id:8,name:'Ananya Sharma',role:'Treasurer',     party:'Unity Front',      cb:'cb2',init:'A',manifesto:'Eliminate hidden fees, digitize payments, and publish monthly reports.',promises:['Monthly financial reports','Zero hidden fee policy','UPI payment for all dues'],dept:'MBA',year:'2nd',cgpa:'9.3',events:'16'},
+];
+const initialVotes=[312,278,401,189,267,345,298,222];
+candidates.forEach((c,i)=>{c.votes=initialVotes[i];c.disqualified=false;});
+
+let userVotes={},pendingCandidate=null,countdownInt=null,liveSimTimeout=null;
+let totalCastBase=1632,receiptId=null,activeTab='vote';
+let isAdmin=false,electionOpen=true,electionPaused=false,resultsLocked=false;
+let voterLog=[],annType='info',announcements=[],auditLog=[];
+let adminSimTimeout=null;
+
+const deptData=[
+  {name:'BCA',votes:410,color:'#f5c842'},{name:'CSE',votes:380,color:'#2ec4b6'},
+  {name:'MBA',votes:290,color:'#e63946'},{name:'IT',votes:260,color:'#7b68ee'},
+  {name:'ECE',votes:180,color:'#48cae4'},{name:'COM',votes:112,color:'#f4a261'},
+];
+const hourlyVotes=[18,45,92,134,178,210,240,195,160,108];
+
+// Seed voter log
+const demoEmails=['23bca01@ctte.web.in','23mba12@ctte.web.in','22cse34@ctte.web.in','23it09@ctte.web.in','22ece22@ctte.web.in','23com05@ctte.web.in','22bca18@ctte.web.in','23mba30@ctte.web.in'];
+demoEmails.forEach((e,i)=>{
+  voterLog.push({email:e,loginTime:'Today '+String(8+i).padStart(2,'0')+':'+String(Math.floor(Math.random()*59)).padStart(2,'0'),votesCast:Math.floor(Math.random()*5),status:i<5?'voted':i===5?'partial':'not',receiptId:'CTTE-'+Math.random().toString(36).substr(2,5).toUpperCase()});
+});
+
+/* ══ UTILS ══ */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fmt(n){return Number(n).toLocaleString();}
+function nowTime(){return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+function nowFull(){return new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function genReceiptId(){return 'CTTE-'+Math.random().toString(36).substr(2,5).toUpperCase()+'-'+Date.now().toString(36).toUpperCase();}
+function getAnonName(){const f=['A.','B.','C.','D.','K.','M.','P.','R.','S.','V.'],l=['Kumar','Sharma','Nair','Reddy','Patel','Singh'];return f[Math.floor(Math.random()*f.length)]+' '+l[Math.floor(Math.random()*l.length)];}
+function addAudit(action){auditLog.unshift({time:nowFull(),action});}
+
+/* ══ THEME ══ */
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',isDark?'light':'dark');
+  document.querySelectorAll('.theme-btn').forEach(b=>b.textContent=isDark?'🌙':'☀️');
+}
+
+/* ══ PAGE NAV ══ */
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+/* ══ LOGIN ══ */
+function togglePass(){const i=document.getElementById('passInput'),b=document.getElementById('eyeBtn');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈';}
+
+function doLogin(){
+  const email=document.getElementById('emailInput').value.trim().toLowerCase();
+  const pass=document.getElementById('passInput').value;
+  const err=document.getElementById('errorMsg');
+
+  // Admin check
+  if(email===ADMIN_EMAIL.toLowerCase()&&pass===ADMIN_PASS){
+    err.style.display='none';
+    isAdmin=true;
+    initAdminDashboard();
+    showPage('admin');
+    startAdminSim();
+    addAudit('Admin logged in');
+    return;
+  }
+
+  // Student check
+  if(!/^[a-zA-Z0-9._-]+@ctte\.web\.in$/.test(email)||pass.length<4){err.style.display='block';return;}
+  err.style.display='none';
+  isAdmin=false;
+  document.getElementById('userEmail').textContent=email;
+  document.getElementById('avatarInit').textContent=email[0].toUpperCase();
+  Object.keys(userVotes).forEach(k=>delete userVotes[k]);
+  receiptId=genReceiptId();
+
+  // Add to voter log
+  voterLog.unshift({email,loginTime:'Just now',votesCast:0,status:'not',receiptId});
+
+  renderCandidates();renderAnalytics();renderReceipt();
+  showPage('dashboard');
+  startCountdown();
+}
+
+function doLogout(){
+  if(countdownInt)clearInterval(countdownInt);
+  if(liveSimTimeout)clearTimeout(liveSimTimeout);
+  if(adminSimTimeout)clearTimeout(adminSimTimeout);
+  countdownInt=liveSimTimeout=adminSimTimeout=null;
+  pendingCandidate=null;
+  document.getElementById('confirmModal').classList.remove('show');
+  document.getElementById('profileModal').classList.remove('show');
+  document.getElementById('emailInput').value='';
+  document.getElementById('passInput').value='';
+  document.getElementById('passInput').type='password';
+  document.getElementById('eyeBtn').textContent='👁';
+  document.getElementById('errorMsg').style.display='none';
+  if(isAdmin)addAudit('Admin logged out');
+  isAdmin=false;
+  showPage('welcome');
+}
+
+/* ══ COUNTDOWN ══ */
+function startCountdown(){
+  if(countdownInt)clearInterval(countdownInt);
+  let secs=18*3600+42*60+17;
+  function tick(){const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;document.getElementById('t-hr').textContent=String(h).padStart(2,'0');document.getElementById('t-min').textContent=String(m).padStart(2,'0');document.getElementById('t-sec').textContent=String(s).padStart(2,'0');if(secs>0)secs--;}
+  tick();countdownInt=setInterval(tick,1000);
+}
+
+/* ══ ADMIN INIT ══ */
+function initAdminDashboard(){
+  renderKPIs();renderAdminResults();renderPositionChart();renderAdminHourly();seedAdminFeed();renderVoterLog();renderCandidateEdit();renderAnnLog();updateAdminClock();
+  setInterval(updateAdminClock,1000);
+}
+
+function updateAdminClock(){
+  const el=document.getElementById('admin-clock');
+  if(el)el.textContent=nowFull();
+}
+
+/* ══ ADMIN SIM ══ */
+function seedAdminFeed(){
+  const feed=document.getElementById('adminActivityFeed');
+  if(!feed)return;
+  feed.innerHTML='';
+  for(let i=0;i<5;i++)addAdminActivity(true);
+}
+
+function addAdminActivity(instant){
+  const feed=document.getElementById('adminActivityFeed');
+  if(!feed)return;
+  const c=candidates[Math.floor(Math.random()*candidates.length)];
+  const voter=getAnonName();
+  const item=document.createElement('div');
+  item.className='activity-item';
+  item.innerHTML=`<div class="activity-dot"></div><span><strong style="color:var(--text)">${esc(voter)}</strong> voted for <strong style="color:var(--gold)">${esc(c.name.split(' ')[0])}</strong> · <span style="color:var(--text3)">${esc(c.role)}</span></span><span class="activity-time">${nowTime()}</span>`;
+  feed.insertBefore(item,feed.firstChild);
+  while(feed.children.length>6)feed.removeChild(feed.lastChild);
+}
+
+function startAdminSim(){
+  if(adminSimTimeout)clearTimeout(adminSimTimeout);
+  function tick(){
+    if(electionPaused||!electionOpen){adminSimTimeout=setTimeout(tick,3000);return;}
+    const total=candidates.reduce((s,c)=>s+c.votes,0);
+    let r=Math.random()*total,chosen=candidates[0];
+    for(const c of candidates){r-=c.votes;if(r<=0){chosen=c;break;}}
+    if(!chosen.disqualified){
+      chosen.votes+=1;
+      totalCastBase+=1;
+      deptData[Math.floor(Math.random()*deptData.length)].votes+=1;
+      hourlyVotes[hourlyVotes.length-1]+=1;
+      const pct=Math.min(100,Math.round((totalCastBase/2400)*100));
+      if(document.getElementById('turnoutPct'))document.getElementById('turnoutPct').textContent=pct+'%';
+      if(document.getElementById('turnoutSub'))document.getElementById('turnoutSub').textContent=fmt(totalCastBase)+' / 2,400 voted';
+    }
+    addAdminActivity(false);
+    // refresh admin views
+    renderKPIs();
+    if(document.getElementById('asec-live').classList.contains('active'))renderAdminResults();
+    renderPositionChart();
+    if(document.getElementById('asec-candidates').classList.contains('active'))renderCandidateEdit();
+    if(document.getElementById('tab-analytics')&&document.getElementById('tab-analytics').style.display!=='none')renderAnalytics();
+    adminSimTimeout=setTimeout(tick,2500+Math.random()*3000);
+  }
+  adminSimTimeout=setTimeout(tick,2000+Math.random()*2000);
+}
+
+/* ══ KPIs ══ */
+function renderKPIs(){
+  const pct=Math.min(100,Math.round((totalCastBase/2400)*100));
+  const totalVotes=candidates.reduce((s,c)=>s+c.votes,0);
+  const leader=[...candidates].sort((a,b)=>b.votes-a.votes)[0];
+  document.getElementById('kpiGrid').innerHTML=`
+    <div class="kpi-card kpi-gold"><div class="kpi-label">Voter Turnout</div><div class="kpi-value">${pct}%</div><div class="kpi-sub">${fmt(totalCastBase)} of 2,400 voted</div><div class="kpi-icon">📊</div></div>
+    <div class="kpi-card kpi-teal"><div class="kpi-label">Total Votes Cast</div><div class="kpi-value">${fmt(totalVotes)}</div><div class="kpi-sub">Across all 4 positions</div><div class="kpi-icon">🗳️</div></div>
+    <div class="kpi-card kpi-blue"><div class="kpi-label">Active Candidates</div><div class="kpi-value">${candidates.filter(c=>!c.disqualified).length}</div><div class="kpi-sub">${candidates.filter(c=>c.disqualified).length} disqualified</div><div class="kpi-icon">🧑‍💼</div></div>
+    <div class="kpi-card kpi-red"><div class="kpi-label">Overall Leader</div><div class="kpi-value" style="font-size:20px;margin-top:4px;">${esc(leader.name.split(' ')[0])}</div><div class="kpi-sub">${fmt(leader.votes)} votes · ${leader.role}</div><div class="kpi-icon">👑</div></div>
+  `;
+  document.getElementById('adminTotalCast').textContent=fmt(totalVotes);
+}
+
+/* ══ ADMIN RESULTS ══ */
+function renderAdminResults(){
+  const categories=[...new Set(candidates.map(c=>c.role))];
+  const barCls=['bar-gold','bar-silver','bar-bronze','bar-other'];
+  const rnkCls=['rank-1','rank-2','rank-3','rank-n'];
+  let html='';
+  categories.forEach(cat=>{
+    const catCands=[...candidates.filter(c=>c.role===cat)].sort((a,b)=>b.votes-a.votes);
+    const catTotal=catCands.reduce((s,c)=>s+c.votes,0)||1;
+    const maxV=catCands[0].votes||1;
+    html+=`<div class="result-category-section"><div class="result-category-label">${esc(cat)}</div>`;
+    catCands.forEach((c,i)=>{
+      const pct=Math.round((c.votes/catTotal)*100);
+      const barW=Math.round((c.votes/maxV)*100);
+      const lead=i===0;
+      const pctColor=i===0?'var(--gold)':i===1?'#a0b4c6':i===2?'#d4956a':'var(--text2)';
+      const dqStyle=c.disqualified?'opacity:.4;text-decoration:line-through;':'' ;
+      html+=`<div class="result-row ${lead&&!c.disqualified?'leader':''}">
+        <div class="result-top">
+          <div class="result-rank-badge ${rnkCls[i]||'rank-n'}">${i+1}</div>
+          <div class="result-info">
+            <div class="result-name" style="${dqStyle}">${esc(c.name)} ${lead&&!c.disqualified?'<span style="font-size:12px;">👑</span>':''} ${c.disqualified?'<span style="font-size:10px;color:#ff6b78;font-weight:700;">DISQUALIFIED</span>':''}</div>
+            <div class="result-party">🏛 ${esc(c.party)} · ${esc(c.dept)}</div>
+          </div>
+          <div class="result-right">
+            <div class="result-pct" style="color:${pctColor}">${pct}%</div>
+            <div class="result-votes-count">${fmt(c.votes)} votes</div>
+          </div>
+        </div>
+        <div class="result-bar-bg"><div class="result-bar-fill ${barCls[i]||'bar-other'}" style="width:${barW}%"></div></div>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  const container=document.getElementById('admin-results-container');
+  if(container)container.innerHTML=html;
+}
+
+/* ══ POSITION CHART ══ */
+function renderPositionChart(){
+  const categories=[...new Set(candidates.map(c=>c.role))];
+  let html='';
+  categories.forEach(cat=>{
+    const catCands=[...candidates.filter(c=>c.role===cat)].sort((a,b)=>b.votes-a.votes);
+    const catTotal=catCands.reduce((s,c)=>s+c.votes,0)||1;
+    html+=`<div style="margin-bottom:14px;">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">${esc(cat)}</div>`;
+    catCands.forEach((c,i)=>{
+      const pct=Math.round((c.votes/catTotal)*100);
+      const colors=['#f5c842','#2ec4b6','#7b68ee','#e63946'];
+      html+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+        <div style="font-size:11px;color:var(--text2);width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name.split(' ')[0])}</div>
+        <div style="flex:1;height:8px;background:var(--border);border-radius:10px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:${colors[i]||'#445566'};border-radius:10px;transition:width .6s ease;"></div>
+        </div>
+        <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--text2);width:32px;text-align:right;">${pct}%</div>
+      </div>`;
+    });
+    html+=`</div>`;
+  });
+  const el=document.getElementById('adminPositionChart');
+  if(el)el.innerHTML=html;
+}
+
+/* ══ ADMIN HOURLY ══ */
+function renderAdminHourly(){
+  const labels=['8am','9am','10am','11am','12pm','1pm','2pm','3pm','4pm','5pm'];
+  const maxH=Math.max(...hourlyVotes)||1;
+  const barColors=['#2ec4b6','#48cae4','#90e0ef','#f5c842','#f4a261','#e63946','#7b68ee','#2ec4b6','#48cae4','#f5c842'];
+  let html='';
+  hourlyVotes.forEach((v,i)=>{
+    const h=Math.round((v/maxH)*100);
+    html+=`<div class="bc-bar-wrap"><div class="bc-val">${v}</div><div class="bc-bar" style="height:${h}%;background:${barColors[i]};"></div><div class="bc-label">${labels[i]}</div></div>`;
+  });
+  const el=document.getElementById('adminHourlyChart');
+  if(el)el.innerHTML=html;
+}
+
+/* ══ VOTER LOG ══ */
+function renderVoterLog(filter=''){
+  const tbody=document.getElementById('voterTbody');
+  if(!tbody)return;
+  const rows=voterLog.filter(v=>v.email.includes(filter));
+  tbody.innerHTML=rows.map((v,i)=>{
+    const statusMap={voted:'status-voted',partial:'status-partial',not:'status-not'};
+    const statusLabel={voted:'✓ Voted',partial:'Partial',not:'Not Voted'};
+    return `<tr>
+      <td style="color:var(--text3);">${i+1}</td>
+      <td style="color:var(--text);font-family:'DM Mono',monospace;font-size:11px;">${esc(v.email)}</td>
+      <td>${esc(v.loginTime)}</td>
+      <td style="text-align:center;">${v.votesCast} / 4</td>
+      <td><span class="status-chip ${statusMap[v.status]}">${statusLabel[v.status]}</span></td>
+      <td style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);">${esc(v.receiptId)}</td>
+    </tr>`;
+  }).join('');
+}
+function filterVoterLog(){renderVoterLog(document.getElementById('voterSearch').value.toLowerCase());}
+
+/* ══ CANDIDATE EDIT ══ */
+function renderCandidateEdit(){
+  const grid=document.getElementById('candEditGrid');
+  if(!grid)return;
+  const catTotal={};
+  candidates.forEach(c=>{catTotal[c.role]=(catTotal[c.role]||0)+c.votes;});
+  grid.innerHTML=candidates.map(c=>{
+    const pct=Math.round((c.votes/(catTotal[c.role]||1))*100);
+    const dqBtn=c.disqualified
+      ?`<button class="disqualify-btn disq" onclick="toggleDisqualify(${c.id})">✓ Reinstate</button>`
+      :`<button class="disqualify-btn" onclick="toggleDisqualify(${c.id})">⛔ Disqualify</button>`;
+    return `<div class="cand-edit-card">
+      <div class="cand-edit-header">
+        <div class="cand-edit-avatar ${esc(c.cb)}" style="background:rgba(255,255,255,.15);">${esc(c.init)}</div>
+        <div><div class="cand-edit-name">${esc(c.name)}</div><div class="cand-edit-role">${esc(c.role)}</div></div>
+        ${dqBtn}
+      </div>
+      <div class="cand-edit-body">
+        <div class="cand-edit-row"><span class="cand-edit-lbl">Party</span><span class="cand-edit-val">${esc(c.party)}</span></div>
+        <div class="cand-edit-row"><span class="cand-edit-lbl">Votes</span><span class="cand-edit-val">${fmt(c.votes)}</span></div>
+        <div class="cand-edit-row"><span class="cand-edit-lbl">Share</span><span class="cand-edit-val">${pct}%</span></div>
+        <div class="cand-edit-row"><span class="cand-edit-lbl">Dept</span><span class="cand-edit-val">${esc(c.dept)}</span></div>
+        <div class="cand-edit-row"><span class="cand-edit-lbl">Status</span><span class="cand-edit-val" style="color:${c.disqualified?'#ff6b78':'var(--teal)'};">${c.disqualified?'Disqualified':'Active'}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleDisqualify(id){
+  const c=candidates.find(x=>x.id===id);
+  if(!c)return;
+  c.disqualified=!c.disqualified;
+  addAudit(`${c.disqualified?'Disqualified':'Reinstated'} candidate: ${c.name}`);
+  renderCandidateEdit();renderAdminResults();renderKPIs();
+  showToast(c.disqualified?`⛔ ${c.name} disqualified`:`✅ ${c.name} reinstated`);
+}
+
+/* ══ ANNOUNCEMENT ══ */
+function setAnnType(type,btn){
+  annType=type;
+  document.querySelectorAll('.ann-type-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function sendAnnouncement(){
+  const text=document.getElementById('annText').value.trim();
+  if(!text){showToast('⚠️ Please type a message first.');return;}
+  announcements.unshift({text,type:annType,time:nowTime()});
+  addAudit(`Broadcast announcement: "${text.substring(0,40)}..."`);
+  document.getElementById('annText').value='';
+  renderAnnLog();
+  showToast('📢 Announcement broadcast!');
+}
+
+function renderAnnLog(){
+  const log=document.getElementById('annLog');
+  if(!log)return;
+  if(!announcements.length){log.innerHTML='<div style="font-size:12px;color:var(--text3);padding:8px 0;">No announcements yet.</div>';return;}
+  log.innerHTML=announcements.map(a=>`
+    <div class="ann-item">
+      <div class="ann-item-header">
+        <span class="ann-item-type ann-${a.type}">${a.type.toUpperCase()}</span>
+        <span class="ann-item-time">${esc(a.time)}</span>
+      </div>
+      <div class="ann-item-text">${esc(a.text)}</div>
+    </div>`).join('');
+}
+
+/* ══ ELECTION CONTROLS ══ */
+function toggleElection(){
+  electionOpen=document.getElementById('electionToggle').checked;
+  document.getElementById('electionStatusLabel').innerHTML=`Voting: <strong style="color:${electionOpen?'var(--teal)':'#ff6b78'}">${electionOpen?'Open':'Closed'}</strong>`;
+  addAudit(`Election ${electionOpen?'opened':'closed'}`);
+  showToast(electionOpen?'🟢 Election opened':'🔴 Election closed');
+}
+
+function toggleResultsLock(){
+  resultsLocked=document.getElementById('resultsLockToggle').checked;
+  document.getElementById('resultsLockLabel').innerHTML=`Results: <strong style="color:${resultsLocked?'#ff6b78':'var(--teal)}'}">${resultsLocked?'Locked':'Visible'}</strong>`;
+  addAudit(`Results ${resultsLocked?'locked':'unlocked'}`);
+  showToast(resultsLocked?'🔒 Results locked':'🔓 Results visible');
+}
+
+let isPaused=false;
+function togglePause(){
+  electionPaused=!electionPaused;
+  isPaused=electionPaused;
+  document.getElementById('pauseBtn').textContent=electionPaused?'▶ Resume Election':'⏸ Pause Election';
+  document.getElementById('pauseBtn').className='control-btn '+(electionPaused?'cb-green':'cb-gold');
+  addAudit(`Election ${electionPaused?'paused':'resumed'}`);
+  showToast(electionPaused?'⏸ Election paused':'▶ Election resumed');
+}
+
+function resetVotes(){
+  candidates.forEach((c,i)=>{c.votes=initialVotes[i];});
+  totalCastBase=1632;
+  renderKPIs();renderAdminResults();renderPositionChart();renderCandidateEdit();
+  addAudit('All vote counts reset to initial values');
+  showToast('🔄 Votes reset!');
+}
+
+function clearSessions(){
+  voterLog=voterLog.filter(v=>v.email===ADMIN_EMAIL.toLowerCase());
+  renderVoterLog();
+  addAudit('All voter sessions cleared');
+  showToast('🧹 Sessions cleared!');
+}
+
+function declareWinners(){
+  const categories=[...new Set(candidates.map(c=>c.role))];
+  const winners=categories.map(cat=>{
+    const sorted=[...candidates.filter(c=>c.role===cat&&!c.disqualified)].sort((a,b)=>b.votes-a.votes);
+    return sorted[0];
+  }).filter(Boolean);
+  const names=winners.map(w=>`${w.role}: ${w.name}`).join('\n');
+  addAudit('Winners declared: '+winners.map(w=>w.name).join(', '));
+  showAdminModal('🏁','Winners Declared!',winners.map(w=>`<div style="padding:6px 0;border-bottom:1px solid var(--border);"><span style="color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase;">${esc(w.role)}</span><br><strong>${esc(w.name)}</strong> · ${fmt(w.votes)} votes</div>`).join(''));
+}
+
+/* ══ EXPORT ══ */
+function exportCSV(){
+  const rows=[['Name','Role','Party','Votes','%']];
+  const catTotals={};
+  candidates.forEach(c=>{catTotals[c.role]=(catTotals[c.role]||0)+c.votes;});
+  candidates.forEach(c=>rows.push([c.name,c.role,c.party,c.votes,Math.round((c.votes/catTotals[c.role])*100)+'%']));
+  downloadCSV(rows,'ctte_results_2026.csv');
+  addAudit('Exported results CSV');
+  showToast('📊 Results CSV downloaded!');
+}
+
+function exportVoterLog(){
+  const rows=[['#','Email','Login Time','Votes Cast','Status','Receipt ID']];
+  voterLog.forEach((v,i)=>rows.push([i+1,v.email,v.loginTime,v.votesCast,v.status,v.receiptId]));
+  downloadCSV(rows,'ctte_voter_log_2026.csv');
+  addAudit('Exported voter log CSV');
+  showToast('📋 Voter log downloaded!');
+}
+
+function exportAudit(){
+  const rows=[['Time','Action']];
+  auditLog.forEach(a=>rows.push([a.time,a.action]));
+  downloadCSV(rows,'ctte_audit_log_2026.csv');
+  showToast('🔍 Audit log downloaded!');
+}
+
+function downloadCSV(rows,filename){
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download=filename;a.click();
+}
+
+function exportReport(){
+  addAudit('Printed official results report');
+  window.print();
+}
+
+/* ══ ADMIN MODAL ══ */
+function showAdminModal(icon,title,html){
+  document.getElementById('adminModalIcon').textContent=icon;
+  document.getElementById('adminModalTitle').textContent=title;
+  document.getElementById('adminModalText').innerHTML=html;
+  document.getElementById('adminModal').classList.add('show');
+}
+
+/* ══ ADMIN SECTION SWITCH ══ */
+function switchAdminSection(name,btn){
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('asec-'+name).classList.add('active');
+  document.querySelectorAll('.sidebar-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(name==='live')renderAdminResults();
+  if(name==='voters')renderVoterLog();
+  if(name==='candidates')renderCandidateEdit();
+  if(name==='overview'){renderKPIs();renderPositionChart();renderAdminHourly();}
+  if(name==='announce')renderAnnLog();
+}
+
+/* ══ STUDENT CANDIDATE RENDER ══ */
+function renderCandidates(){
+  const categories=[...new Set(candidates.map(c=>c.role))];
+  let html='';
+  categories.forEach(cat=>{
+    const catCands=candidates.filter(c=>c.role===cat&&!c.disqualified);
+    const votedId=userVotes[cat];
+    const hasVoted=votedId!==undefined;
+    html+=`<div style="margin-bottom:40px;">
+      <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:flex;align-items:center;gap:10px;">
+        <span>${esc(cat)}</span><span style="flex:1;height:1px;background:var(--border);display:block;"></span>
+        ${hasVoted?`<span style="color:var(--teal);font-size:10px;">✓ Voted</span>`:`<span style="color:var(--text2);">Select one</span>`}
+      </div>
+      <div class="candidates-grid">`;
+    catCands.forEach(c=>{
+      const isMyVote=hasVoted&&votedId===c.id;
+      const isDimmed=hasVoted&&!isMyVote;
+      let btnHtml;
+      if(isMyVote)      btnHtml=`<button class="vote-btn vb-voted" disabled>✓ Your Vote</button>`;
+      else if(hasVoted) btnHtml=`<button class="vote-btn vb-disabled" disabled>Already voted here</button>`;
+      else if(!electionOpen||electionPaused) btnHtml=`<button class="vote-btn vb-disabled" disabled>${electionPaused?'⏸ Paused':'🔴 Closed'}</button>`;
+      else              btnHtml=`<button class="vote-btn vb-default" onclick="openModal(${c.id})">Vote for ${esc(c.name.split(' ')[0])}</button>`;
+      html+=`
+        <div class="candidate-card ${isMyVote?'voted':''} ${isDimmed?'dimmed':''} ${!hasVoted?'hoverable':''}">
+          ${isMyVote?'<div class="voted-badge">✓ Your Vote</div>':''}
+          <div class="card-banner ${esc(c.cb)}" onclick="openProfile(${c.id})">
+            <div class="card-avatar">${esc(c.init)}</div>
+          </div>
+          <div class="card-body">
+            <div class="card-name">${esc(c.name)}</div>
+            <div class="card-role-lbl">${esc(c.role)}</div>
+            <div class="card-party">🏛 ${esc(c.party)}</div>
+            <div class="card-manifesto">"${esc(c.manifesto)}"</div>
+            <div class="card-actions">${btnHtml}<button class="profile-btn" onclick="openProfile(${c.id})">👤</button></div>
+          </div>
+        </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  document.getElementById('candidates-container').innerHTML=html;
+}
+
+/* ══ ANALYTICS ══ */
+function renderAnalytics(){
+  document.getElementById('an-total').textContent=fmt(totalCastBase);
+  document.getElementById('an-turnout').textContent=Math.min(100,Math.round((totalCastBase/2400)*100))+'%';
+  const leader=[...candidates].sort((a,b)=>b.votes-a.votes)[0];
+  document.getElementById('an-lead').textContent=leader.name.split(' ')[0];
+  const circumference=2*Math.PI*36;
+  const dTotal=deptData.reduce((s,d)=>s+d.votes,0)||1;
+  let offset=0,paths='<circle cx="50" cy="50" r="36" fill="none" stroke="var(--border)" stroke-width="14"/>';
+  deptData.forEach(d=>{
+    const dl=(d.votes/dTotal)*circumference;
+    paths+=`<circle cx="50" cy="50" r="36" fill="none" stroke="${d.color}" stroke-width="14" stroke-dasharray="${dl.toFixed(2)} ${(circumference-dl).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" style="transform:rotate(-90deg);transform-origin:50% 50%;"/>`;
+    offset+=dl;
+  });
+  document.getElementById('donutSvg').innerHTML=paths;
+  document.getElementById('donutLegend').innerHTML=deptData.map(d=>`<div class="legend-item"><div class="legend-dot" style="background:${d.color}"></div><span>${d.name}</span><span class="legend-val">${fmt(d.votes)}</span></div>`).join('');
+  const labels=['8am','9am','10am','11am','12pm','1pm','2pm','3pm','4pm','5pm'];
+  const maxH=Math.max(...hourlyVotes)||1;
+  const barColors=['#2ec4b6','#48cae4','#90e0ef','#f5c842','#f4a261','#e63946','#7b68ee','#2ec4b6','#48cae4','#f5c842'];
+  document.getElementById('hourlyChart').innerHTML=hourlyVotes.map((v,i)=>`<div class="bc-bar-wrap"><div class="bc-val">${v}</div><div class="bc-bar" style="height:${Math.round((v/maxH)*100)}%;background:${barColors[i]};"></div><div class="bc-label">${labels[i]}</div></div>`).join('');
+  const sorted=[...candidates].sort((a,b)=>b.votes-a.votes).slice(0,5);
+  document.getElementById('topCandList').innerHTML=sorted.map((c,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;"><span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);min-width:20px;">#${i+1}</span><span style="font-size:13px;font-weight:600;flex:1;">${esc(c.name.split(' ')[0])}</span><span style="font-size:11px;color:var(--text2);font-family:'DM Mono',monospace;">${fmt(c.votes)} votes</span></div>`).join('');
+}
+
+/* ══ RECEIPT ══ */
+function renderReceipt(){
+  const categories=[...new Set(candidates.map(c=>c.role))];
+  const allVoted=categories.every(cat=>userVotes[cat]!==undefined);
+  const anyVoted=Object.keys(userVotes).length>0;
+  if(!anyVoted){document.getElementById('receiptContent').innerHTML=`<div class="receipt-empty"><div class="receipt-empty-icon">🗳️</div><div style="font-size:14px;line-height:1.6;">You haven't voted yet.<br>Cast your votes and your receipt will appear here.</div></div>`;return;}
+  let votesHtml='';
+  categories.forEach(cat=>{
+    const vid=userVotes[cat];
+    if(vid!==undefined){const c=candidates.find(x=>x.id===vid);votesHtml+=`<div class="receipt-vote-row"><div><div class="rvr-role">${esc(cat)}</div><div class="rvr-name">${esc(c.name)}</div><div style="font-size:11px;color:var(--text2);margin-top:2px;">🏛 ${esc(c.party)}</div></div><div class="rvr-tick">✅</div></div>`;}
+    else votesHtml+=`<div class="receipt-vote-row"><div><div class="rvr-role">${esc(cat)}</div><div class="rvr-name" style="color:var(--text2);">Not voted</div></div><span class="not-voted-chip">Pending</span></div>`;
+  });
+  document.getElementById('receiptContent').innerHTML=`<div class="receipt-card"><div class="receipt-header"><div><div class="receipt-logo">🎓 CTTE Elections 2026</div><div style="font-size:12px;color:#8899aa;margin-top:4px;">Official Vote Confirmation</div></div><div class="receipt-badge-wrap"><div class="receipt-badge">✓ Verified</div><div class="receipt-id">${esc(receiptId)}</div></div></div><div class="receipt-body"><div class="receipt-section-title">Your Votes</div><div class="receipt-votes">${votesHtml}</div><div class="receipt-section-title">Voter Details</div><div style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text2);line-height:2;">Email &nbsp;&nbsp;&nbsp;: ${esc(document.getElementById('userEmail').textContent)}<br>Time &nbsp;&nbsp;&nbsp;&nbsp;: ${nowFull()}<br>Status &nbsp;&nbsp;: ${allVoted?'<span style="color:var(--teal)">All positions voted ✓</span>':'<span style="color:var(--accent)">Partially voted</span>'}</div></div><div class="receipt-footer"><div class="receipt-meta">Receipt ID: ${esc(receiptId)}<br>🔒 Cryptographically signed · CTTE Election Commission</div><button class="print-btn" onclick="window.print()">🖨️ Print Receipt</button></div></div>`;
+}
+
+/* ══ PROFILE MODAL ══ */
+function openProfile(candidateId){
+  const c=candidates.find(x=>x.id===candidateId);
+  if(!c)return;
+  const isMyVote=userVotes[c.role]===c.id;
+  const catVoted=userVotes[c.role]!==undefined;
+  const promisesHtml=c.promises.map(p=>`<div class="pm-promise">${esc(p)}</div>`).join('');
+  const catCands=candidates.filter(x=>x.role===c.role);
+  const catTotal=catCands.reduce((s,x)=>s+x.votes,0)||1;
+  const pct=Math.round((c.votes/catTotal)*100);
+  let voteSection='';
+  if(isMyVote) voteSection=`<div class="pm-voted-state">✅ You voted for ${esc(c.name.split(' ')[0])}</div>`;
+  else if(catVoted) voteSection=`<div style="text-align:center;font-size:13px;color:var(--text2);padding:12px;">Already voted in ${esc(c.role)} category</div>`;
+  else voteSection=`<button class="pm-vote-btn" onclick="closeProfileAndVote(${c.id})">🗳️ Vote for ${esc(c.name.split(' ')[0])}</button>`;
+  document.getElementById('profileModalInner').innerHTML=`<div style="position:relative;"><div class="pm-banner ${esc(c.cb)}" style="height:100px;"><div class="pm-avatar">${esc(c.init)}</div></div><button class="pm-close" onclick="closeProfile()">✕</button></div><div class="pm-body"><div class="pm-name">${esc(c.name)}</div><div class="pm-role">${esc(c.role)}</div><div class="pm-party">🏛 ${esc(c.party)}</div><div class="pm-stats-row"><div class="pm-stat"><div class="pm-stat-num">${esc(c.dept)}</div><div class="pm-stat-lbl">Department</div></div><div class="pm-stat"><div class="pm-stat-num">${esc(c.year)}</div><div class="pm-stat-lbl">Year</div></div><div class="pm-stat"><div class="pm-stat-num">${esc(c.cgpa)}</div><div class="pm-stat-lbl">CGPA</div></div><div class="pm-stat"><div class="pm-stat-num">${esc(c.events)}</div><div class="pm-stat-lbl">Events</div></div></div><div class="pm-section" style="margin-top:18px;"><div class="pm-section-title">📣 Vision</div><div style="font-size:13px;color:var(--text2);line-height:1.6;">"${esc(c.manifesto)}"</div></div><div class="pm-section"><div class="pm-section-title">✅ Key Promises</div><div class="pm-promises">${promisesHtml}</div></div><div class="pm-section"><div class="pm-section-title">📊 Current Standing</div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;"><span style="font-size:13px;color:var(--text2);">${fmt(c.votes)} votes</span><span style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--gold);">${pct}%</span></div><div class="result-bar-bg"><div class="result-bar-fill bar-gold" style="width:${pct}%"></div></div></div>${voteSection}</div>`;
+  document.getElementById('profileModal').classList.add('show');
+}
+function closeProfile(){document.getElementById('profileModal').classList.remove('show');}
+function closeProfileAndVote(id){closeProfile();setTimeout(()=>openModal(id),200);}
+document.getElementById('profileModal').addEventListener('click',function(e){if(e.target===this)closeProfile();});
+
+/* ══ VOTE MODAL ══ */
+function openModal(id){
+  const c=candidates.find(x=>x.id===id);
+  if(!c)return;
+  pendingCandidate=c;
+  document.getElementById('modal-name').textContent=c.name;
+  document.getElementById('confirmModal').classList.add('show');
+}
+function closeModal(){document.getElementById('confirmModal').classList.remove('show');}
+function confirmVote(){
+  if(!pendingCandidate)return;
+  const c=pendingCandidate;pendingCandidate=null;
+  userVotes[c.role]=c.id;c.votes+=1;totalCastBase+=1;
+  document.getElementById('confirmModal').classList.remove('show');
+  const pct=Math.min(100,Math.round((totalCastBase/2400)*100));
+  document.getElementById('turnoutPct').textContent=pct+'%';
+  document.getElementById('turnoutSub').textContent=fmt(totalCastBase)+' / 2,400 voted';
+  // update voter log
+  const logEntry=voterLog.find(v=>v.email===document.getElementById('userEmail').textContent);
+  if(logEntry){logEntry.votesCast++;const total=[...new Set(candidates.map(c=>c.role))].length;logEntry.status=logEntry.votesCast>=total?'voted':'partial';}
+  renderCandidates();renderAnalytics();renderReceipt();
+  showToast(`✅ Voted for ${c.name}!`);
+}
+
+/* ══ TABS ══ */
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');activeTab=name;
+  ['vote','analytics','receipt','rules'].forEach(t=>{document.getElementById(`tab-${t}`).style.display=(t===name)?'block':'none';});
+  if(name==='analytics')renderAnalytics();
+  if(name==='receipt')renderReceipt();
+}
+
+/* ══ TOAST ══ */
+function showToast(msg){
+  const el=document.getElementById('toast');
+  document.getElementById('toast-text').textContent=msg;
+  el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3500);
+}
+</script>
+</body>
+</html>
